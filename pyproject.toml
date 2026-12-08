@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adcsaudit"
+version = "1.0.0"
+description = "Find AD CS misconfigurations — ESC1, ESC2, ESC3, ESC4, ESC5, ESC8, ESC9, ESC13 and ESC15 — with any domain user, without requesting a certificate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "active-directory", "adcs", "pki", "esc1", "esc8", "certificates"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/ADCSAudit"
+Issues = "https://github.com/BegdeBekir/ADCSAudit/issues"
+
+[project.scripts]
+adcsaudit = "adcsaudit.cli:main"
+
+[tool.setuptools]
+packages = ["adcsaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
