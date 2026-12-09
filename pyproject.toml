@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "adcsaudit"
 version = "1.0.0"
-description = "Find AD CS misconfigurations — ESC1, ESC2, ESC3, ESC4, ESC5, ESC8, ESC9, ESC13 and ESC15 — with any domain user, without requesting a certificate."
+description = "Find AD CS misconfigurations — ESC1-ESC11, ESC13, ESC15 and ESC16, plus CA certificate health — with any domain user, without requesting a certificate."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

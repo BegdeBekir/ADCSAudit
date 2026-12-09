@@ -46,7 +46,7 @@ def run(monkeypatch, d, web=(401, ["NTLM"]), **kw):
         return web
     monkeypatch.setattr(cli, "http_auth", fake_http)
     a = argparse.Namespace(user="alice", password="x", domain="CORP", hashes=None, ldaps=False, ldap_port=0, timeout=2,
-                           no_web=False, all_templates=False)
+                           no_web=False, all_templates=False, no_registry=True)
     a.__dict__.update(kw)
     rows, findings = cli.audit("10.0.0.10", a)
     return rows, {f.check: f for f in findings}, calls

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/BegdeBekir/ADCSAudit/actions/workflows/ci.yml/badge.svg)](https://github.com/BegdeBekir/ADCSAudit/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-**Find AD CS misconfigurations — ESC1, ESC2, ESC3, ESC4, ESC5, ESC8, ESC9, ESC13 and ESC15 — with any domain user, without requesting a certificate.**
+**Find AD CS misconfigurations — ESC1-ESC11, ESC13, ESC15 and ESC16, plus CA certificate health — with any domain user, without requesting a certificate.**
 
 Active Directory Certificate Services is the fastest route from a domain user to domain admin in a large share of
 real networks: one template that lets the enrollee choose the subject (ESC1), one HTTP Web Enrollment page that
@@ -14,12 +14,27 @@ OIDs and the PKI container permissions over a single LDAP session, works out whi
 enroll in or write to each object, and checks each CA's `/certsrv/` for NTLM over HTTP. It requests no certificate
 and changes nothing. LDAP client and security-descriptor parser are built in; no third-party package.
 
+With the same account it also reads, over the Windows remote registry (MS-RRP, KEY_READ only), each CA's configuration
+— EditFlags (ESC6), InterfaceFlags (ESC11), the CA permission list (ManageCA / ManageCertificates, ESC7) and the
+disabled-extension list (ESC16) — and the DC's StrongCertificateBindingEnforcement / CertificateMappingMethods (ESC10).
+Windows often limits remote-registry reads to administrators; when it refuses, the row says so and the LDAP checks
+stand on their own. The CA certificate from `cACertificate` is checked for key size, signature hash and expiry.
+
 Step **13** of the internal network pentest toolkit — see [the full list](#the-toolkit).
 
 ## What it finds
 
 | Check | Severity | What it means |
 |---|---|---|
+| `adcs-esc7` | critical/high | Low-privileged principals hold ManageCA (critical) or ManageCertificates on the CA |
+| `adcs-esc6` | high | CA EditFlags has EDITF_ATTRIBUTESUBJECTALTNAME2 (medium when every request is pending) |
+| `adcs-esc11` | high | CA InterfaceFlags lacks IF_ENFORCEENCRYPTICERTREQUEST: NTLM relay to RPC enrollment (ICPR) |
+| `adcs-esc16` | high | CA disables the SID security extension (1.3.6.1.4.1.311.25.2) for every certificate |
+| `adcs-esc10-kdc` | high/medium | DC StrongCertificateBindingEnforcement is 0 (high) or 1 (compatibility, medium) |
+| `adcs-esc10-schannel` | medium | DC CertificateMappingMethods includes UPN mapping (0x4) |
+| `adcs-ca-weak-key` | high | CA certificate RSA key below 2048 bits |
+| `adcs-ca-weak-signature` | medium | CA certificate signed with MD5 / SHA-1 |
+| `adcs-ca-expired` | medium | CA certificate expired (adcs-ca-expiring, low: under 180 days left) |
 | `adcs-esc1` | critical | Published auth template, enrollee supplies subject, no approval / signatures, low-priv enroll |
 | `adcs-esc2` | high | Any Purpose or no EKU, low-priv enroll |
 | `adcs-esc3` | high | Certificate Request Agent EKU, low-priv enroll |
@@ -99,6 +114,7 @@ MEDIUM    10.77.0.10:389  ESC9: authentication template without the security ext
 | `--vulnerable-only` | table shows only templates / endpoints with an issue |
 | `--all-templates` | also list templates that are not published on any CA |
 | `--no-web` | skip the /certsrv/ (ESC8) requests |
+| `--no-registry` | skip the remote-registry reads (CA configuration: ESC6/7/11/16; DC mapping: ESC10) |
 
 ### Common options
 
