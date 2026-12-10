@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1225" height="564" viewBox="0 0 1225 564" role="img" aria-label="adcsaudit — network lab (Samba AD + services)">
+<rect width="1225" height="564" rx="10" fill="#0d1117"/>
+<rect width="1225" height="30" rx="10" fill="#161b22"/><rect y="20" width="1225" height="10" fill="#161b22"/>
+<circle cx="18" cy="15" r="6" fill="#ff5f57"/><circle cx="38" cy="15" r="6" fill="#febc2e"/><circle cx="58" cy="15" r="6" fill="#28c840"/>
+<text x="612" y="19" text-anchor="middle" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12">adcsaudit — network lab (Samba AD + services)</text>
+<g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" xml:space="preserve" style="white-space:pre">
+<text x="20" y="62"><tspan fill="#3fb950" font-weight="bold">$ </tspan><tspan fill="#e6edf3">adcsaudit --from scan.json -u auditor -p '***' -d lab.local</tspan></text>
+<text x="20" y="89"><tspan fill="#79c0ff" font-weight="bold">CA               TEMPLATE               LOW-PRIV ENROLL  AUTH             SUPPLY SUBJECT  APPROVAL  V  EKU / ENDPOINT                                …</tspan></text>
+<text x="20" y="107"><tspan fill="#484f58">---------------  ---------------------  ---------------  ---------------  --------------  --------  -  ----------------------------------------------…</tspan></text>
+<text x="20" y="125"><tspan fill="#c9d1d9">LAB-CA           LabApproval            Domain Users     yes              yes             yes       2  Client Authentication</tspan></text>
+<text x="20" y="143"><tspan fill="#c9d1d9">LAB-CA           LabESC1                Domain Users     yes              yes                       2  Client Authentication                         …</tspan></text>
+<text x="20" y="161"><tspan fill="#c9d1d9">LAB-CA           LabESC13               Domain Users     yes                                        2  Client Authentication                         …</tspan></text>
+<text x="20" y="179"><tspan fill="#c9d1d9">LAB-CA           LabESC15               Domain Users     no               yes                       1  Server Authentication                         …</tspan></text>
+<text x="20" y="197"><tspan fill="#c9d1d9">LAB-CA           LabESC2                Domain Users     yes                                        2  Any Purpose                                   …</tspan></text>
+<text x="20" y="215"><tspan fill="#c9d1d9">LAB-CA           LabESC3Agent           Domain Users     no                                         2  Certificate Request Agent                     …</tspan></text>
+<text x="20" y="233"><tspan fill="#c9d1d9">LAB-CA           LabESC4                                 no                                         2  Server Authentication                         …</tspan></text>
+<text x="20" y="251"><tspan fill="#c9d1d9">LAB-CA           LabESC9                Domain Users     yes                                        2  Client Authentication                         …</tspan></text>
+<text x="20" y="269"><tspan fill="#c9d1d9">LAB-CA           LabUserSafe            Domain Users     yes                                        2  Client Authentication</tspan></text>
+<text x="20" y="287"><tspan fill="#c9d1d9">LAB-CA           (CA configuration)                                                                    remote registry on 10.77.0.100: [Errno 111] Co…</tspan></text>
+<text x="20" y="305"><tspan fill="#c9d1d9">(DC 10.77.0.10)  (certificate mapping)                                                                 StrongCertificateBindingEnforcement not set (f…</tspan></text>
+<text x="20" y="323"><tspan fill="#c9d1d9">LAB-CA           (web enrollment)                        Negotiate, NTLM                               http://10.77.0.100/certsrv/ -&gt; 401            …</tspan></text>
+<text x="20" y="341"><tspan fill="#c9d1d9">LAB-CA           (web enrollment)                                                                      https://10.77.0.100/certsrv/ -&gt; 404</tspan></text>
+<text x="20" y="377"><tspan fill="#79c0ff" font-weight="bold">SEVERITY  TARGET          FINDING</tspan></text>
+<text x="20" y="395"><tspan fill="#484f58">--------  --------------  --------------------------------------------------------------------------------</tspan></text>
+<text x="20" y="413"><tspan fill="#ff5c5c" font-weight="bold">CRITICAL</tspan><tspan fill="#c9d1d9">  10.77.0.10:389  ESC1: enrollee supplies subject on an authentication template</tspan></text>
+<text x="20" y="431"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  ESC2: Any Purpose / no-EKU template enrollable by low-privileged users</tspan></text>
+<text x="20" y="449"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  ESC3: Certificate Request Agent template enrollable by low-privileged users</tspan></text>
+<text x="20" y="467"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  ESC4: low-privileged principals can modify certificate templates</tspan></text>
+<text x="20" y="485"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  ESC13: issuance policy linked to a group</tspan></text>
+<text x="20" y="503"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.10:389  ESC15 (EKUwu, CVE-2024-49019): schema v1 template with enrollee-supplied subject</tspan></text>
+<text x="20" y="521"><tspan fill="#ff9f43" font-weight="bold">HIGH</tspan><tspan fill="#c9d1d9">      10.77.0.100:80  ESC8: AD CS Web Enrollment accepts NTLM over HTTP</tspan></text>
+<text x="20" y="539"><tspan fill="#f5d547" font-weight="bold">MEDIUM</tspan><tspan fill="#c9d1d9">    10.77.0.10:389  ESC9: authentication template without the security extension</tspan></text>
+</g>
+</svg>

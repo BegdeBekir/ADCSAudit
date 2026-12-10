@@ -4,6 +4,10 @@
 
 **Find AD CS misconfigurations — ESC1-ESC11, ESC13, ESC15 and ESC16, plus CA certificate health — with any domain user, without requesting a certificate.**
 
+![ADCSAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 Active Directory Certificate Services is the fastest route from a domain user to domain admin in a large share of
 real networks: one template that lets the enrollee choose the subject (ESC1), one HTTP Web Enrollment page that
 accepts NTLM (ESC8), and the domain is gone.
